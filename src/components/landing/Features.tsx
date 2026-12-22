@@ -63,7 +63,8 @@ export default function Features() {
             Three dimensions. 48 elements.
           </h2>
           <p className="mt-4 text-lg text-muted max-w-2xl mx-auto">
-            Personality, values, and how you think, in one profile.
+            Most tests stop at personality. This one adds your values and how
+            you think, so you can see how the three work together.
           </p>
         </div>
       </AnimateIn>

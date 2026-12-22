@@ -91,7 +91,7 @@ export const useCases: UseCase[] = [
     slug: "self-discovery",
     title: "Self-Discovery Test for Adults",
     metaTitle: "Self-Discovery Test for Adults — 48 Dimensions of You",
-    description: "A self-discovery test with 48 scores on personality, values, and thinking style, chosen with help from academic researchers. Free to take.",
+    description: "More comprehensive than the Big Five alone: 48 scores on personality, values, and thinking style, and how they fit together. Free to take.",
     headline: "The self-discovery test that goes all the way",
     subheadline: "Most tests scratch the surface. Opinion DNA maps 48 dimensions of your personality, values, and thinking patterns — revealing not just who you are, but why you believe what you believe.",
     introduction: "Finding out you're an \"INFP\" or a \"Type 4\" is a start. Real self-discovery means understanding the deep structures that shape how you see the world: your personality traits, your moral foundations, your cognitive biases, and your primal world beliefs, such as whether the world feels fundamentally [safe or dangerous](/dimensions/safe-world-belief) to you. Opinion DNA was built for people who want comprehensive self-understanding. Developed over three years, after interviews with 60+ experts, it maps 48 dimensions across personality, values, and meta-thinking, from [Openness](/dimensions/openness) and [Self-Direction](/dimensions/self-direction) to [Need for Cognition](/dimensions/need-for-cognition). Your AI-generated report reads across all 48 scores to explain why you think and act the way you do.",

@@ -34,7 +34,7 @@ const basePages: KeywordPage[] = [
     tier: 1,
     title: "Detailed Personality Test with Report",
     metaTitle: "Detailed Personality Test with Full Report — 48 Dimensions",
-    description: "A detailed personality test online: 48 scores across personality, values, and thinking style, with a personal report on life, career, and relationships.",
+    description: "A detailed personality test online: More comprehensive than the Big Five alone: 48 scores across personality, values, and thinking style, and a personal report.",
     headline: "A personality test with 48 scores",
     subheadline: "48 dimensions. 179 questions. An AI-generated report that covers your personality, values, thinking patterns, career, relationships, and life satisfaction.",
     sections: [
@@ -60,7 +60,7 @@ const basePages: KeywordPage[] = [
     metaTitle: "Comprehensive Personality & Values Assessment — 48 Dimensions",
     description: "Personality traits, values, moral foundations, and thinking style in one test. 48 scores, chosen with help from academic researchers.",
     headline: "Personality and values in one comprehensive assessment",
-    subheadline: "Most tests measure personality or values — never both. Opinion DNA is the first assessment to combine personality traits, moral foundations, cooperative virtues, and meta-thinking into one 48-dimension profile.",
+    subheadline: "Most popular tests measure personality or values. Opinion DNA measures both, adds how you think, and shows you how they fit together. It's the only test we know of that puts moral foundations, cooperative virtues, and primal world beliefs next to the Big Five.",
     sections: [
       { heading: "Why personality alone isn't enough", content: "Personality tests tell you how you tend to behave: whether you're introverted or extraverted, agreeable or confrontational. They don't tell you why. Two highly conscientious people can have completely different values: one driven by [Achievement](/dimensions/achievement) and Power, the other by [Tradition](/dimensions/tradition) and [Security](/dimensions/security). Knowing the values underneath your personality changes how you read everything else about yourself." },
       { heading: "What Opinion DNA measures", content: "12 personality elements including the Big Five and Dark Triad. 24 value dimensions covering moral foundations ([Care](/dimensions/care), [Fairness](/dimensions/fairness), [Loyalty](/dimensions/loyalty), [Authority](/dimensions/authority), [Purity](/dimensions/purity)), cooperative virtues (Family, Group, Reciprocity, Heroism, Deference, Equity, Property), and personal values (Power through Security). 12 meta-thinking elements covering cognitive biases and primal world beliefs. All scored on a 0-100 scale with population averages." },
@@ -159,8 +159,8 @@ const basePages: KeywordPage[] = [
     title: "Personality and Values Combined Test",
     metaTitle: "Personality and Values Combined Test — One Assessment",
     description: "Personality traits and values in one test. 48 scores, including the Big Five, moral foundations, cooperative virtues, and thinking patterns.",
-    headline: "Personality and values — measured together for the first time",
-    subheadline: "Big Five personality, moral foundations, cooperative virtues, personal values, and thinking patterns, side by side.",
+    headline: "Personality and values, measured together",
+    subheadline: "Opinion DNA is the only test we know of that puts moral foundations, cooperative virtues, and primal world beliefs next to the Big Five.",
     sections: [
       { heading: "Why combining matters", content: "Personality without values is half the picture. Two people with identical Big Five profiles can have completely different values: one might score high on [Authority](/dimensions/authority) and [Tradition](/dimensions/tradition), the other on [Self-Direction](/dimensions/self-direction) and [Universalism](/dimensions/universalism). Their behavior looks similar on the surface, but their motivations, decisions, and life paths diverge dramatically. Opinion DNA is the first consumer assessment to measure both in a single, unified profile." },
       { heading: "What you'll discover", content: "12 personality elements (Big Five + Dark Triad + emotional regulation + life satisfaction). 24 value dimensions (moral foundations + cooperative virtues + personal values + social orientation). 12 meta-thinking elements (cognitive biases + primal world beliefs). All analyzed together in an AI-generated report that shows how your personality and values interact." },
@@ -275,7 +275,7 @@ const basePages: KeywordPage[] = [
     metaTitle: "Values and Worldview Assessment — 36 Dimensions",
     description: "Map your values and worldview across 36 dimensions — moral foundations, cooperative virtues, personal values, and primal world beliefs. Understand the forces that shape your perspective.",
     headline: "Map your values and worldview",
-    subheadline: "24 value dimensions plus 12 on how you think, including moral foundations, cooperative virtues, and primal world beliefs.",
+    subheadline: "24 value dimensions plus 12 on how you think. Opinion DNA is the only test we know of that puts moral foundations, cooperative virtues, and primal world beliefs next to the Big Five.",
     sections: [
       { heading: "Values shape everything", content: "Your values determine your priorities, your decisions, and your sense of right and wrong. But most people have never measured their values with precision. Opinion DNA maps 24 value dimensions that draw on published research: 5 moral foundations ([Care](/dimensions/care), [Fairness](/dimensions/fairness), [Loyalty](/dimensions/loyalty), [Authority](/dimensions/authority), [Purity](/dimensions/purity)), 7 cooperative virtues (Family, Group, Reciprocity, Heroism, Deference, Equity, Property), 10 personal values (Power through Security), and 2 social orientation measures (Social Dominance, Authoritarianism)." },
       { heading: "Worldview: your primal beliefs", content: "Underneath your values sit even deeper structures: your primal world beliefs. Do you believe the world is Alive (responsive and intentional)? Enticing (interesting and worth exploring)? Safe (generally unthreatening)? Good (fundamentally positive)? These four primal beliefs, researched at UPenn, color everything you experience and believe." },
@@ -418,7 +418,7 @@ const basePages: KeywordPage[] = [
     metaTitle: "Most Detailed Personality Test? 48 Scores, One Report",
     description: "Looking for a detailed personality test? 48 scores across personality, values, and thinking style, with a personal report. Free to take, $47 to unlock everything.",
     headline: "A personality test with 48 scores",
-    subheadline: "Big Five: 5. MBTI: 4. Enneagram: 9. CliftonStrengths: 34. Opinion DNA: 48 dimensions across personality, values, and meta-thinking — with an AI-generated personal report.",
+    subheadline: "Big Five: 5. MBTI: 4. Enneagram: 9. CliftonStrengths: 34. Opinion DNA: 48, because it combines personality, values, and meta-thinking. Then a personal report shows how they fit together.",
     sections: [
       { heading: "Detail by the numbers", content: "Here's how Opinion DNA compares to every major personality assessment on dimensionality: MBTI: 4 binary preferences → 16 types. DISC: 4 behavioral styles. Big Five: 5 personality traits. Enneagram: 9 types with wings. VIA Character Strengths: 24 strengths. CliftonStrengths: 34 talent themes. Opinion DNA: 48 continuous dimensions across personality, values, and meta-thinking. It's not close." },
       { heading: "More dimensions, more insight", content: "More dimensions only help if each one measures something real. They matter here because human psychology is complex. If you only measure personality, you miss values. If you only measure values, you miss cognitive patterns. If you only measure strengths, you miss the Dark Triad and biases. Opinion DNA covers all of it, from [Neuroticism](/dimensions/neuroticism) and [Machiavellianism](/dimensions/machiavellianism) to [Loyalty](/dimensions/loyalty), [Self-Direction](/dimensions/self-direction), and [Need for Cognition](/dimensions/need-for-cognition). You can read [the full list of 48 dimensions](/tests/48-dimension-personality-test) before you take it." },

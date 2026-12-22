@@ -32,9 +32,9 @@ export default function TestsHubPage() {
         Personality tests and assessments
       </h1>
       <p className="mt-4 text-lg text-muted max-w-2xl leading-relaxed">
-        Opinion DNA offers a broad personality assessment
-        — 48 dimensions across personality, values, and meta-thinking with an
-        AI-generated personal report.
+        Opinion DNA is more comprehensive than the Big Five, MBTI, or Enneagram
+        on their own: 48 dimensions across personality, values, and
+        meta-thinking, with a personal report on how they fit together.
       </p>
 
       {tiers.map((tier) => {
