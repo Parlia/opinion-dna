@@ -8,7 +8,6 @@ import Impact from "@/components/landing/Impact";
 import CognitiveSignature from "@/components/landing/CognitiveSignature";
 import Credibility from "@/components/landing/Credibility";
 import Founders from "@/components/landing/Founders";
-import Testimonials from "@/components/landing/Testimonials";
 import Pricing from "@/components/landing/Pricing";
 import FAQ from "@/components/landing/FAQ";
 import CTA from "@/components/landing/CTA";
@@ -42,27 +41,6 @@ const productJsonLd = {
     availability: "https://schema.org/InStock",
     url: "https://www.opiniondna.com",
   },
-  // Real user testimonials shown in the Testimonials section. Deliberately no
-  // ratingValue/AggregateRating — we don't collect star ratings, and invented
-  // ones violate Google's structured-data guidelines.
-  review: [
-    {
-      "@type": "Review",
-      reviewBody: "This is so beautiful. A window into my mind.",
-      author: { "@type": "Person", name: "Nicola B." },
-    },
-    {
-      "@type": "Review",
-      reviewBody:
-        "This is life changing. I wish I had known my Opinion DNA twenty years ago!",
-      author: { "@type": "Person", name: "Tim H." },
-    },
-    {
-      "@type": "Review",
-      reviewBody: "This is better than 10 years of therapy. Totally crazy!",
-      author: { "@type": "Person", name: "Sarah H." },
-    },
-  ],
 };
 
 const faqJsonLd = {
@@ -122,7 +100,6 @@ export default function Home() {
         <CognitiveSignature />
         <Credibility />
         <Founders />
-        <Testimonials />
         <Pricing />
         <FAQ />
         <CTA />

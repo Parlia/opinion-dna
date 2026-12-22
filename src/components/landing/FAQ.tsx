@@ -27,22 +27,12 @@ const faqs = [
   {
     question: "Could I use Opinion DNA with my co-founder?",
     answer:
-      "Yes. Our Co-Founders Report helps founders understand how they process information, handle conflict, and align on values. It includes a personal call to discuss the results and build a stronger working relationship.",
+      "Yes. Our Co-Founders Report helps founders understand how they process information, handle conflict, and align on values.",
   },
   {
     question: "Could I use Opinion DNA with my team?",
     answer:
-      "Yes. Our Teams Report supports team communication, innovation, and cohesion. We also offer facilitated workshops for deeper engagement. Contact us for team and company-wide pricing.",
-  },
-  {
-    question: "Can I talk to a coach about my results?",
-    answer:
-      "Yes. We have coaches trained in Opinion DNA who can help you interpret your results, identify patterns, and create action plans. Coaching sessions are available for $299.",
-  },
-  {
-    question: "Do you support academic research?",
-    answer:
-      "Yes. Researchers from Oxford, NYU, and other institutions are actively engaged with Opinion DNA. If you're interested in academic collaboration, we'd love to hear from you.",
+      "Yes. Our Teams Report supports team communication, innovation, and cohesion. Email hello@opiniondna.com for team pricing.",
   },
 ];
 

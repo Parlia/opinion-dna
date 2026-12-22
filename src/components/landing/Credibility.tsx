@@ -23,7 +23,7 @@ export default function Credibility() {
       <div className="max-w-4xl mx-auto text-center">
         <AnimateIn>
           <p className="text-xs font-semibold text-muted uppercase tracking-[0.2em] mb-8">
-            Developed after interviews with 60+ experts
+            Developed over 3 years, after interviews with 60+ experts
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6 mb-14">
             {universities.map((uni) => (

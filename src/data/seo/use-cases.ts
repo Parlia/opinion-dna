@@ -18,8 +18,6 @@ export interface UseCase {
   dimensions: string[];
   /** Long-form sections rendered after the benefits grid. */
   sections?: ContentSection[];
-  testimonialQuote?: string;
-  testimonialAuthor?: string;
   faq: FAQItem[];
 }
 
@@ -137,7 +135,7 @@ export const useCases: UseCase[] = [
     faq: [
       { question: "Will this tell me what career to choose?", answer: "Opinion DNA doesn't prescribe careers — it reveals the values, personality traits, and thinking patterns that determine your satisfaction in any career. Armed with this self-knowledge, you can evaluate opportunities based on genuine fit rather than surface appeal." },
       { question: "How is this different from CliftonStrengths or DISC?", answer: "CliftonStrengths measures talents. DISC measures workplace behaviors. Opinion DNA measures the full picture: personality, values, moral foundations, and thinking patterns. Your career section reveals not just what you're good at, but what drives you, what you value, and how you think." },
-      { question: "Can my employer use this for our team?", answer: "Yes. Opinion DNA offers team assessments and facilitated workshops. Contact us at hello@opiniondna.com for team pricing." },
+      { question: "Can my employer use this for our team?", answer: "Yes. Each person takes their own assessment, and the team can compare results. Contact us at hello@opiniondna.com for team pricing." },
       { question: "Which personality test is best for career guidance?", answer: "CliftonStrengths focuses on talents, DISC on workplace behavior, and MBTI on communication preferences. But career satisfaction depends on values alignment — not just strengths. Opinion DNA is the only assessment that measures personality traits, career-relevant values (Achievement, Self-Direction, Power, Security), and thinking patterns in one profile, with a dedicated career analysis in your AI-generated report." },
       { question: "Can a personality test tell me what job to choose?", answer: "No personality test can prescribe the 'right' career. But understanding your values, personality traits, and thinking patterns helps you evaluate opportunities based on genuine fit. When you know your Achievement, Self-Direction, and Conformity scores, you can predict which work environments will energize you and which will drain you." },
     ],
@@ -149,17 +147,17 @@ export const useCases: UseCase[] = [
     description: "Go beyond DISC and StrengthsFinder. Map your team's personality, values, and thinking patterns across 48 dimensions to build stronger collaboration.",
     headline: "Understand your team at every level",
     subheadline: "DISC measures 4 behaviors. CliftonStrengths measures 34 talents. Opinion DNA maps 48 dimensions across personality, values, and thinking — because real team dynamics run deeper than communication styles.",
-    introduction: "Team friction rarely comes from personality clashes alone. More often it comes from unexamined values differences, different cognitive patterns, and conflicting moral foundations. When one team member scores high on [Authority](/dimensions/authority) and another on [Self-Direction](/dimensions/self-direction), decision-making conversations can turn into power struggles, and neither person knows why. A team where most people score high on [Deference](/dimensions/deference) may run smooth meetings while disagreement quietly goes unsaid. Opinion DNA maps all 48 dimensions for each team member, revealing the deep structures that drive team dynamics, and our facilitated workshops help teams turn that map into better ways of communicating, deciding, and working together.\n\nThe [Teams Report](/teams) puts every member's profile into one view: group-level patterns, pairwise comparisons, and a cognitive diversity overview that shows where the team clusters and where it has blind spots. For the partnership at the very top of a company, the [Co-Founders Report](/co-founders) compares founders on values, risk tolerance, decision-making style, and how each one handles conflict under pressure. If you are comparing facet-level, professional-grade instruments for leadership development, our guide to [MBTI Step II alternatives](/alternatives/mbti-step-ii-alternatives) covers the options.",
+    introduction: "Team friction rarely comes from personality clashes alone. More often it comes from unexamined values differences, different cognitive patterns, and conflicting moral foundations. When one team member scores high on [Authority](/dimensions/authority) and another on [Self-Direction](/dimensions/self-direction), decision-making conversations can turn into power struggles, and neither person knows why. A team where most people score high on [Deference](/dimensions/deference) may run smooth meetings while disagreement quietly goes unsaid. Opinion DNA maps all 48 dimensions for each team member, revealing the deep structures that drive team dynamics, so a team can talk about how it communicates, decides, and works together.\n\nThe [Teams Report](/teams) puts every member's profile into one view: group-level patterns, pairwise comparisons, and a cognitive diversity overview that shows where the team clusters and where it has blind spots. For the partnership at the very top of a company, the [Co-Founders Report](/co-founders) compares founders on values, risk tolerance, decision-making style, and how each one handles conflict under pressure. If you are comparing facet-level, professional-grade instruments for leadership development, our guide to [MBTI Step II alternatives](/alternatives/mbti-step-ii-alternatives) covers the options.",
     benefits: [
       { title: "Surface the real team dynamics", description: "Values differences (Equity vs. Property, Authority vs. Self-Direction, Care vs. Fairness) drive more team conflict than personality differences. See them clearly." },
       { title: "Go beyond communication styles", description: "DISC tells you how people communicate. Opinion DNA reveals what they believe, what they value, and how they think — the forces underneath communication." },
       { title: "Build cognitive diversity", description: "Teams with diverse thinking styles (Need for Cognition, Dogmatism, Intellectual Humility) make better decisions. See your team's cognitive profile." },
-      { title: "Facilitated workshops available", description: "Our trained facilitators guide teams through their collective Opinion DNA results, building shared understanding and better collaboration." },
+      { title: "A shared language", description: "48 named dimensions give a team plain words for differences it already feels, such as how much certainty people need before they decide." },
     ],
     dimensions: ["Social Dominance", "Deference", "Group", "Loyalty", "Conscientiousness"],
     faq: [
-      { question: "How does team pricing work?", answer: "Contact us at hello@opiniondna.com for team pricing. We offer volume discounts and facilitated workshop packages." },
-      { question: "Can team members see each other's results?", answer: "Individual results are private. Team comparisons are facilitated by our coaches, who help teams understand their collective patterns without exposing sensitive individual scores." },
+      { question: "How does team pricing work?", answer: "Contact us at hello@opiniondna.com for team pricing. We offer volume discounts." },
+      { question: "Can team members see each other's results?", answer: "Individual results are private. A comparison is only made when the people in it agree to it." },
       { question: "How is this better than DISC for teams?", answer: "DISC measures 4 behavioral styles. Opinion DNA maps 48 dimensions — personality, values, and thinking patterns. Team dynamics are driven by values alignment and cognitive diversity more than communication styles. Opinion DNA surfaces these deeper patterns." },
     ],
   },
@@ -197,7 +195,7 @@ export const useCases: UseCase[] = [
       { title: "Reveal hidden values dynamics", description: "When one team member scores high on Authority and another on Self-Direction, every decision becomes a power negotiation — and neither person knows why. See these patterns clearly for the first time." },
       { title: "Build cognitive diversity", description: "Teams with diverse thinking styles make better decisions. Measure Need for Cognition, Intellectual Humility, and Dogmatism across your team to build genuine cognitive diversity." },
       { title: "Go deeper than communication styles", description: "DISC tells you how people communicate. Opinion DNA reveals what they believe, what they value, and how they think — the forces underneath workplace behavior." },
-      { title: "Facilitated workshops available", description: "Our trained facilitators guide teams through their collective Opinion DNA results, building shared understanding and actionable strategies for better collaboration." },
+      { title: "A shared language", description: "48 named dimensions give a team plain words for differences it already feels, such as how much certainty people need before they decide." },
     ],
     dimensions: ["Social Dominance", "Authority", "Deference", "Conscientiousness", "Need for Cognition"],
     sections: [
@@ -209,7 +207,7 @@ export const useCases: UseCase[] = [
     faq: [
       { question: "Should we use personality tests for hiring decisions?", answer: "We recommend using Opinion DNA for team development and understanding, not as a hiring screening tool. The deepest value comes from building shared understanding within existing teams — revealing the values and thinking patterns that drive collaboration and conflict." },
       { question: "How is this different from DISC or CliftonStrengths?", answer: "DISC measures 4 behavioral styles. CliftonStrengths measures 34 talents. Neither measures values, moral foundations, or cognitive patterns. Opinion DNA's 48 dimensions include personality traits plus the deeper layers that actually drive team dynamics — what people care about, how they make moral judgments, and how they process information." },
-      { question: "What's the team pricing?", answer: "Contact us at hello@opiniondna.com for team and organization pricing. We offer volume discounts and facilitated workshop packages." },
+      { question: "What's the team pricing?", answer: "Contact us at hello@opiniondna.com for team and organization pricing. We offer volume discounts." },
     ],
   },
   {
