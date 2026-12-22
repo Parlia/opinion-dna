@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
       <h1 className="text-3xl md:text-4xl lg:text-5xl text-black leading-tight">
         Privacy Policy
       </h1>
-      <p className="mt-4 text-muted">Last updated: 26 June 2026</p>
+      <p className="mt-4 text-muted">Last updated: 22 December 2026</p>
 
       <div className="mt-12 space-y-10 text-foreground leading-relaxed">
         <section>
@@ -52,6 +52,10 @@ export default function PrivacyPolicyPage() {
             <li>
               <strong>Account information</strong> — your email address and name
               when you create an account.
+            </li>
+            <li>
+              <strong>How you found us</strong> — your answer if you choose to
+              tell us, so we know where people hear about Opinion DNA.
             </li>
             <li>
               <strong>Assessment responses</strong> — your answers to our
