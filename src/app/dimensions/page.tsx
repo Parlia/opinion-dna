@@ -27,8 +27,8 @@ export default function DimensionsHubPage() {
       <p className="mt-4 text-lg text-muted max-w-2xl leading-relaxed">
         Your Opinion DNA profile maps 48 dimensions in three layers &mdash;
         personality, values, and meta-thinking. Each one is a continuous
-        0&ndash;100 score benchmarked against the population, drawn from
-        peer-reviewed research. Explore what every dimension means.
+        0&ndash;100 score benchmarked against the population, drawing on
+        published research. Explore what every dimension means.
       </p>
 
       {DIMENSION_LAYERS.map((layer) => {

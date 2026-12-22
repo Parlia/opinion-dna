@@ -11,7 +11,7 @@ import SEOPageLayout, {
 
 const TITLE = "How Opinion DNA Was Built — Methodology & Science";
 const DESCRIPTION =
-  "How Opinion DNA was developed: 60+ expert interviews, three years with academic psychologists from Oxford, Cambridge, NYU, and UPenn, and peer-reviewed scales behind all 48 dimensions.";
+  "How Opinion DNA was made: 60+ expert interviews, three years of work, scales from published research, and what we haven't tested yet.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -28,7 +28,7 @@ const faqItems = [
   {
     question: "Is Opinion DNA scientifically valid?",
     answer:
-      "Opinion DNA was developed over three years in consultation with academic psychologists and behavioral scientists from Royal Holloway, Oxford, Cambridge, the University of Pennsylvania, City University, and NYU. Each of the 48 dimensions is grounded in peer-reviewed psychometric research — established constructs like the Big Five, moral foundations, basic human values, and primal world beliefs — rather than invented categories.",
+      "Opinion DNA was developed over three years in consultation with academic psychologists and behavioral scientists from Royal Holloway, Oxford, Cambridge, the University of Pennsylvania, City University, and NYU. The dimensions draw on scales used in standard tests, such as the Big Five, moral foundations, and basic human values, and researchers helped us choose what to include. We haven't run our own study of all 48 together, so we don't claim the combined test is scientifically validated.",
   },
   {
     question: "How is this different from MBTI or other type-based tests?",
@@ -43,7 +43,7 @@ const faqItems = [
   {
     question: "Where do the population averages come from?",
     answer:
-      "Every score in your profile is shown next to a population average for that dimension, so you can see where you sit relative to others who have taken the assessment. The averages update as more people complete Opinion DNA.",
+      "Every score in your profile is shown next to an average for that dimension, so you can see where you sit relative to other people. The averages are fixed for now. They don't change as new people take the test.",
   },
   {
     question: "How does the AI report work?",
@@ -129,7 +129,7 @@ export default function MethodologyPage() {
             </h3>
             <Prose
               text={
-                "What you hold to matter, drawn from four research traditions: moral foundations, the intuitions behind moral judgment ([care](/dimensions/care), [fairness](/dimensions/fairness), [loyalty](/dimensions/loyalty), [authority](/dimensions/authority), [purity](/dimensions/purity)); cooperative virtues from the morality-as-cooperation research program ([family](/dimensions/family), [group](/dimensions/group), [reciprocity](/dimensions/reciprocity), [heroism](/dimensions/heroism), [deference](/dimensions/deference), [equity](/dimensions/equity), [property](/dimensions/property)); basic personal values in the tradition founded by Shalom Schwartz ([power](/dimensions/power), [achievement](/dimensions/achievement), [hedonism](/dimensions/hedonism), [stimulation](/dimensions/stimulation), [self-direction](/dimensions/self-direction), [universalism](/dimensions/universalism), [benevolence](/dimensions/benevolence), [conformity](/dimensions/conformity), [tradition](/dimensions/tradition), [security](/dimensions/security)); and social orientation ([social dominance](/dimensions/social-dominance), [authoritarianism](/dimensions/authoritarianism)). Values predict decisions, politics, and conflict better than personality traits alone."
+                "What you hold to matter, drawn from four research traditions: moral foundations, the intuitions behind moral judgment ([care](/dimensions/care), [fairness](/dimensions/fairness), [loyalty](/dimensions/loyalty), [authority](/dimensions/authority), [purity](/dimensions/purity)); cooperative virtues from the morality-as-cooperation research program ([family](/dimensions/family), [group](/dimensions/group), [reciprocity](/dimensions/reciprocity), [heroism](/dimensions/heroism), [deference](/dimensions/deference), [equity](/dimensions/equity), [property](/dimensions/property)); basic personal values in the tradition founded by Shalom Schwartz ([power](/dimensions/power), [achievement](/dimensions/achievement), [hedonism](/dimensions/hedonism), [stimulation](/dimensions/stimulation), [self-direction](/dimensions/self-direction), [universalism](/dimensions/universalism), [benevolence](/dimensions/benevolence), [conformity](/dimensions/conformity), [tradition](/dimensions/tradition), [security](/dimensions/security)); and social orientation ([social dominance](/dimensions/social-dominance), [authoritarianism](/dimensions/authoritarianism)). "
               }
             />
           </div>
@@ -146,12 +146,28 @@ export default function MethodologyPage() {
           </div>
         </div>
         <p className="mt-6 text-foreground leading-relaxed">
-          Every dimension is grounded in peer-reviewed psychometric research —
-          established constructs with decades of literature behind them, not
-          categories we invented.{" "}
+          The dimensions draw on scales used in standard tests and published
+          research. We didn&apos;t invent the categories.{" "}
           <Link href="/dimensions" className="text-primary hover:underline">
             Explore all 48 dimensions &rarr;
           </Link>
+        </p>
+      </section>
+
+      <section className="mt-14">
+        <h2 className="text-2xl md:text-3xl text-black mb-4">
+          What we haven&apos;t tested
+        </h2>
+        <p className="text-foreground leading-relaxed">
+          The scales behind the 48 scores have been used and studied one by one.
+          Researchers helped us pull the full list together and suggested what
+          should be in it. We haven&apos;t run our own study of all 48 as a
+          single test, so we can&apos;t give you a figure for how reliable the
+          whole thing is.
+        </p>
+        <p className="mt-4 text-foreground leading-relaxed">
+          Read your scores as a good starting point. If one doesn&apos;t sound
+          like you, trust what you know about yourself.
         </p>
       </section>
 

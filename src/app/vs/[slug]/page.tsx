@@ -75,7 +75,7 @@ export default async function ComparePage({
     // (reports, norms, AI features) live in the verified data fields above.
     { label: "Moral foundations and personal values", yours: "24 value dimensions", theirs: "Not part of the test" },
     { label: "Thinking style (dogmatism, intellectual humility)", yours: "12 meta-thinking dimensions", theirs: "Not part of the test" },
-    { label: "Scientific basis", yours: "Peer-reviewed scales (Oxford, NYU, UPenn)", theirs: competitor.shortName === "Big Five" ? "Strong (Big Five model)" : "Varies" },
+    { label: "Scientific basis", yours: "Draws on published scales; not validated as a whole", theirs: competitor.shortName === "Big Five" ? "Strong (Big Five model)" : "Varies" },
   ];
 
   const faqItems = [

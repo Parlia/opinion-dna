@@ -4,7 +4,7 @@
 
 People can also copy their results as a short text profile to paste into ChatGPT, Claude or Gemini, so the assistant's answers suit how they think. The profile tells the assistant to put facts first and to disagree when the person is wrong. The person copies it themselves; Opinion DNA doesn't connect to any AI.
 
-Opinion DNA was developed over three years in consultation with academic psychologists and behavioral scientists from Royal Holloway, Oxford, Cambridge, the University of Pennsylvania, City University, and NYU, drawing on interviews with 60+ experts in personality, behavioral economics, evolutionary psychology, and cognition. It is built by the team behind Parlia and the book "Why We Think What We Think" by Turi Munthe (Penguin).
+Opinion DNA was developed over three years, after interviews with 60+ experts and with advice from academic psychologists and behavioral scientists. Its 48 dimensions draw on scales used in standard tests and published research. The combined test has not been validated in a study of its own, and it is not a clinical tool.
 
 Unlike MBTI, Big Five, or Enneagram tests, Opinion DNA measures values and meta-thinking alongside personality — not just what someone believes, but how they believe.
 

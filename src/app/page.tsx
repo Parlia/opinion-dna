@@ -52,7 +52,7 @@ const faqJsonLd = {
       name: "How was Opinion DNA developed?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "During 2020, we interviewed 60+ experts in personality, behavioral economics, evolutionary psychology, and cognition. Over three years of development with academic psychologists and behavioral scientists from Royal Holloway, Oxford, Cambridge, University of Pennsylvania, and NYU.",
+        text: "During 2020, we interviewed 60+ experts in personality, behavioral economics, evolutionary psychology, and cognition. Over three years, with advice from academic psychologists and behavioral scientists from Royal Holloway, Oxford, Cambridge, University of Pennsylvania, and NYU, we chose 48 dimensions that draw on scales used in standard tests. We haven't run our own study of all 48 together.",
       },
     },
     {

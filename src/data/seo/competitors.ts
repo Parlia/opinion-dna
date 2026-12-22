@@ -160,7 +160,7 @@ export const competitors: Competitor[] = [
     bestFor: "People drawn to spiritual growth and understanding their core emotional motivations",
     notIdealFor: "People who want research-backed, multi-dimensional assessment beyond core type",
     howItWorks: "You answer questions or self-identify with descriptions of nine types. Each type is defined by a core motivation and core fear. Advanced versions include wings (adjacent types) and subtypes.",
-    keyDifference: "The Enneagram gives you one core type based on motivation. Opinion DNA measures 48 dimensions across personality, values, and meta-thinking with peer-reviewed scales — giving you the full picture, not just your emotional core.",
+    keyDifference: "The Enneagram gives you one core type based on motivation. Opinion DNA measures 48 dimensions across personality, values, and meta-thinking that draw on published research, so you see more than your emotional core.",
     relatedDimensions: ["neuroticism", "achievement", "security", "benevolence", "self-direction", "intolerance-for-uncertainty"],
   },
   {

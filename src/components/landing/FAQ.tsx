@@ -7,7 +7,7 @@ const faqs = [
   {
     question: "How was the Opinion DNA developed?",
     answer:
-      "During 2020, we interviewed 60+ experts in personality, behavioral economics, evolutionary psychology, and cognition. Over three years of development with academic psychologists and behavioral scientists from Royal Holloway, Oxford, Cambridge, University of Pennsylvania, and NYU, we reviewed thousands of well-researched metrics to create the Opinion DNA.",
+      "During 2020, we interviewed 60+ experts in personality, behavioral economics, evolutionary psychology, and cognition. Over three years, with advice from academic psychologists and behavioral scientists from Royal Holloway, Oxford, Cambridge, University of Pennsylvania, and NYU, we chose 48 dimensions that draw on scales used in standard tests. We haven't run our own study of all 48 together.",
   },
   {
     question: "How is Opinion DNA different from other personality tests?",

@@ -9,7 +9,7 @@ import SEOPageLayout, {
 export const metadata: Metadata = {
   title: "Personality Tests and Assessments — Opinion DNA",
   description:
-    "Explore the most comprehensive personality, values, and thinking style assessments. 48 dimensions, AI-generated reports, and peer-reviewed science from Oxford, Cambridge, and NYU.",
+    "Guides to personality, values, and thinking style tests, and what each can tell you. The Opinion DNA quiz covers 48 dimensions and is free to take.",
   alternates: { canonical: "https://www.opiniondna.com/tests" },
 };
 
@@ -32,7 +32,7 @@ export default function TestsHubPage() {
         Personality tests and assessments
       </h1>
       <p className="mt-4 text-lg text-muted max-w-2xl leading-relaxed">
-        Opinion DNA offers the most comprehensive personality assessment available
+        Opinion DNA offers a broad personality assessment
         — 48 dimensions across personality, values, and meta-thinking with an
         AI-generated personal report.
       </p>

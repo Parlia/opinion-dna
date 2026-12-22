@@ -63,8 +63,7 @@ export default function Features() {
             Three dimensions. 48 elements.
           </h2>
           <p className="mt-4 text-lg text-muted max-w-2xl mx-auto">
-            No other assessment combines personality, values, and meta-thinking
-            into a single comprehensive profile.
+            Personality, values, and how you think, in one profile.
           </p>
         </div>
       </AnimateIn>
