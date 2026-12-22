@@ -807,11 +807,11 @@ function ComparePage() {
       if (typePricing.selfPaidPersonal === false || typePricing.selfHasScores === false) {
         actionElement = (
           <Link
-            href="/quiz"
+            href={typePricing.selfPaidPersonal === false ? "/scores" : "/quiz"}
             className="text-xs text-amber-700 underline-offset-2 hover:underline"
           >
             {typePricing.selfPaidPersonal === false
-              ? "Take your personal assessment to confirm"
+              ? "Unlock your own results to confirm"
               : "Finish your assessment to confirm"}
           </Link>
         );
@@ -842,11 +842,11 @@ function ComparePage() {
       if (!selfReady) {
         actionElement = (
           <Link
-            href="/quiz"
+            href={typePricing.selfPaidPersonal === false ? "/scores" : "/quiz"}
             className="text-xs text-amber-700 underline-offset-2 hover:underline"
           >
             {typePricing.selfPaidPersonal === false
-              ? "Take your personal assessment first"
+              ? "Unlock your own results first"
               : "Finish your assessment to select"}
           </Link>
         );
@@ -859,12 +859,12 @@ function ComparePage() {
             className="text-xs text-amber-700"
             title={
               typePricing.partnerPaidPersonal === false
-                ? `${partnerName} hasn't taken the Opinion DNA personal assessment yet. Comparison needs both sides' scores.`
+                ? `${partnerName} hasn't unlocked their results yet. Comparing needs both of you.`
                 : `${partnerName} started but hasn't finished their assessment yet.`
             }
           >
             {typePricing.partnerPaidPersonal === false
-              ? `Waiting for ${partnerName} to take their assessment`
+              ? `Waiting for ${partnerName} to finish and unlock their results`
               : `Waiting for ${partnerName} to finish their assessment`}
           </span>
         );

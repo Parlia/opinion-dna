@@ -43,6 +43,7 @@ const APP_ROUTE_PREFIXES = [
   "/scores",
   "/report",
   "/compare",
+  "/my-ai",
   "/settings",
   "/admin",
   "/callback",

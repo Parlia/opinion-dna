@@ -12,7 +12,7 @@ import {
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const next = safeRedirectPath(searchParams.get("next"));
+  let next = safeRedirectPath(searchParams.get("next"));
 
   if (code) {
     const supabase = await createClient();
@@ -109,6 +109,18 @@ export async function GET(request: Request) {
           } catch {
             /* welcome email is best-effort */
           }
+        }
+
+        // Someone who has just signed up came to take the quiz. Take them to
+        // it: 7 of the first 23 signups landed on the dashboard and never
+        // started. Anyone with answers on file, or going somewhere specific
+        // (an invite), keeps their destination.
+        if (next === "/dashboard" && isFreshAccount(user.created_at)) {
+          const { count, error: countError } = await admin
+            .from("quiz_responses")
+            .select("id", { count: "exact", head: true })
+            .eq("user_id", user.id);
+          if (!countError && count === 0) next = "/quiz";
         }
 
         // Persist first-touch channel attribution captured client-side (cookie)

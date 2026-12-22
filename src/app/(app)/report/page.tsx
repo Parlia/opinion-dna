@@ -599,11 +599,11 @@ const GENERATION_PHASES = [
   { label: "Writing Career Insight", duration: 30, icon: "🚀" },
   { label: "Writing your Cognitive Signature", duration: 25, icon: "🧠" },
   { label: "Detailing your 48 elements", duration: 40, icon: "📋" },
-  { label: "Finalising your report", duration: 12, icon: "✨" },
+  { label: "Finalizing your report", duration: 12, icon: "✨" },
 ];
 
 const ELEMENT_VERBS = [
-  "Analysing", "Considering", "Examining", "Weighing",
+  "Analyzing", "Considering", "Examining", "Weighing",
   "Interpreting", "Evaluating", "Mapping", "Reading",
 ];
 
@@ -832,12 +832,12 @@ function GeneratingView() {
       {/* Element badges grid — gradually appearing */}
       <div className="bg-white rounded-2xl border border-[var(--border)] p-5 mb-6">
         <div className="text-xs text-[var(--muted)] uppercase tracking-wide font-medium mb-3">
-          Analysing 48 elements
+          Analyzing 48 elements
         </div>
         <div className="flex flex-wrap gap-1.5">
           {ELEMENTS.map((el, i) => {
             const isVisible = visibleElements.includes(i);
-            const isCurrentlyAnalysing = i === elementIdx;
+            const isCurrentlyAnalyzing = i === elementIdx;
 
             return (
               <div
@@ -856,7 +856,7 @@ function GeneratingView() {
                       : "rgba(0,0,0,0.1)",
                   }}
                 >
-                  {isCurrentlyAnalysing && isVisible && (
+                  {isCurrentlyAnalyzing && isVisible && (
                     <div
                       className="absolute inset-0 rounded-md"
                       style={{
@@ -944,7 +944,8 @@ function GeneratingView() {
   );
 }
 
-const SHARE_URL = "https://www.opiniondna.com";
+// Tagged so signups from a shared link show up as "share" on the admin page.
+const SHARE_URL = "https://www.opiniondna.com/?utm_source=share&utm_medium=report";
 const SHARE_TEXT = "I just took the Opinion DNA assessment — 48 dimensions of how I think, what I value, and how my mind works. Fascinating.";
 
 function ShareWhileYouWait({ title, subtitle }: { title?: string; subtitle?: string } = {}) {
@@ -1526,6 +1527,18 @@ export default function ReportPage() {
           </Link>
         </div>
 
+        <div className="mb-6 bg-white rounded-2xl border border-[var(--border)] p-6 text-center">
+          <p className="font-semibold text-[#222]">Take this to your AI</p>
+          <p className="mt-1 mb-4 text-sm text-[var(--muted)]">
+            A short profile you can paste into ChatGPT, Claude or Gemini, and 10 things to ask.
+          </p>
+          <Link
+            href="/my-ai"
+            className="inline-block px-5 py-2.5 border border-[var(--primary)] text-[var(--primary)] rounded-xl text-sm font-medium hover:bg-[var(--primary-light)] transition-colors"
+          >
+            Get My AI Profile
+          </Link>
+        </div>
         <ShareWhileYouWait
           title="Share Opinion DNA"
           subtitle="Know someone who&rsquo;d find this interesting?"

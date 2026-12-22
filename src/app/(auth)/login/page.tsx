@@ -147,6 +147,12 @@ function LoginForm() {
               </Link>
             </div>
 
+            {!error && searchParams.get("error") === "auth" && (
+              <p role="status" className="text-sm text-[var(--foreground)] bg-[var(--beige-light)] rounded-xl px-4 py-3">
+                We couldn&apos;t sign you in from that link. It may have expired or opened in a
+                different browser. If you&apos;ve just confirmed your email, sign in here to start.
+              </p>
+            )}
             {error && (
               <p className="text-sm text-red-600">{error}</p>
             )}

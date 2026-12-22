@@ -27,7 +27,6 @@ export default function SignupPageWrapper() {
 function SignupPage() {
   const searchParams = useSearchParams();
   const [name, setName] = useState("");
-  const [preferredName, setPreferredName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -75,12 +74,11 @@ function SignupPage() {
     setLoading(true);
     setError("");
 
-    // Preferred name defaults to the derived first name if left blank —
-    // e.g. "Jane Smith" → "Jane", "J. Paul Neeley" → "J. Paul". Users with
-    // anything more unusual (nicknames, middle-name preferences) set it
-    // explicitly. The trigger in 014_preferred_name reads this from
+    // "Jane Smith" → "Jane", "J. Paul Neeley" → "J. Paul". Anyone who wants
+    // something else changes it in Settings; it isn't worth a form field
+    // before the quiz. The trigger in 014_preferred_name reads this from
     // raw_user_meta_data on profile creation.
-    const finalPreferred = preferredName.trim() || deriveFirstName(name);
+    const finalPreferred = deriveFirstName(name);
 
     const supabase = createClient();
     const { error } = await supabase.auth.signUp({
@@ -165,7 +163,7 @@ function SignupPage() {
           <p className="mt-2 text-[var(--muted)]">
             {inviteFromName
               ? "Take your own assessment to compare results"
-              : "Start your psychographic assessment"}
+              : "Then straight to the quiz. It's free and takes 10 to 15 minutes."}
           </p>
         </div>
 
@@ -228,23 +226,6 @@ function SignupPage() {
             </div>
 
             <div>
-              <label htmlFor="preferredName" className="block text-sm font-medium text-[var(--foreground)] mb-1">
-                What should we call you? <span className="text-[var(--muted)] font-normal">(optional)</span>
-              </label>
-              <input
-                id="preferredName"
-                type="text"
-                value={preferredName}
-                onChange={(e) => setPreferredName(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-[var(--border)] bg-white focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent"
-                placeholder={deriveFirstName(name) || "e.g. J. Paul"}
-              />
-              <p className="mt-1 text-xs text-[var(--muted)]">
-                How you&apos;ll be addressed in your reports. Defaults to your first name.
-              </p>
-            </div>
-
-            <div>
               <label htmlFor="email" className="block text-sm font-medium text-[var(--foreground)] mb-1">
                 Email
               </label>
@@ -298,7 +279,7 @@ function SignupPage() {
 
         {!inviteFromName && (
           <p className="mt-5 text-center text-sm text-[var(--muted)]">
-            Next: your 179-question assessment, free to take. See a preview of your results, then unlock everything for $47.
+            When you finish you&apos;ll see your Big Five and what stands out, free. $47 unlocks all 48 scores and your report.
           </p>
         )}
 

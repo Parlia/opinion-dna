@@ -9,6 +9,7 @@ import {
   type ElementDefinition,
 } from "@/lib/scoring/elements";
 import { getScoreLevel } from "@/lib/scoring/engine";
+import { Notice } from "@/components/Notice";
 import { AiProfileCard } from "@/components/AiProfileCard";
 import { toScoreMap } from "@/lib/ai-profile/profile";
 
@@ -153,6 +154,7 @@ export default function ScoresPage() {
 
   return (
     <div className={`max-w-5xl mx-auto px-4 py-12 ${teaser ? "pb-28 sm:pb-12" : ""}`}>
+      <Notice />
       {teaser ? (
         <TeaserHeader teaser={teaser} />
       ) : (

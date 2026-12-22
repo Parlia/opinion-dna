@@ -51,6 +51,8 @@ export async function updateSession(request: NextRequest) {
     !user &&
     request.nextUrl.pathname.startsWith("/compare") ||
     !user &&
+    request.nextUrl.pathname.startsWith("/my-ai") ||
+    !user &&
     request.nextUrl.pathname.startsWith("/settings")
   ) {
     const url = request.nextUrl.clone();

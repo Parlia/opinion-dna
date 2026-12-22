@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const PRIVATE = ["/api/", "/dashboard", "/quiz", "/scores", "/report", "/compare", "/settings"];
+const PRIVATE = ["/api/", "/dashboard", "/quiz", "/scores", "/report", "/compare", "/my-ai", "/settings"];
 
 /**
  * A crawler that has its own group ignores the "*" group, so the AI crawlers

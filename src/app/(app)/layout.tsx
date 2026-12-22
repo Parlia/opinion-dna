@@ -13,6 +13,7 @@ const baseNavLinks = [
   { href: "/scores", label: "Scores" },
   { href: "/report", label: "Report" },
   { href: "/compare", label: "Compare" },
+  { href: "/my-ai", label: "Your AI" },
 ];
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {

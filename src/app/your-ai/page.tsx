@@ -12,6 +12,7 @@ import { CopyBlock } from "@/components/CopyBlock";
 import { buildShortProfile } from "@/lib/ai-profile/profile";
 import { SAMPLE_SCORES } from "@/lib/ai-profile/sample";
 import { RECIPES } from "@/lib/ai-profile/recipes";
+import { AI_SETUP } from "@/lib/ai-profile/setup";
 
 const TITLE = "Help ChatGPT, Claude or Gemini Understand You | Opinion DNA®";
 const DESCRIPTION =
@@ -29,36 +30,6 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", images: ROOT_TWITTER_IMAGES },
 };
-
-const setup = [
-  {
-    name: "ChatGPT",
-    steps: [
-      "Open Settings, then Personalization.",
-      "Choose Custom instructions.",
-      "Paste your short profile and save.",
-    ],
-    note: "Free and Go accounts allow 1,500 characters. The short profile always fits.",
-  },
-  {
-    name: "Claude",
-    steps: [
-      "Open Settings, then Your Claude.",
-      "Find Instructions.",
-      "Paste your short profile and save.",
-    ],
-    note: "For longer work, add the full profile to a project.",
-  },
-  {
-    name: "Gemini",
-    steps: [
-      "On gemini.google.com, open Settings and help, then Personal Intelligence.",
-      "Choose Instructions for Gemini.",
-      "Paste your short profile and save.",
-    ],
-    note: "You may need a personal Google account. Work and school accounts can differ.",
-  },
-];
 
 const faq = [
   {
@@ -171,7 +142,7 @@ export default function YourAiPage() {
         <h2 className="text-2xl md:text-3xl text-black mb-3">Where to paste it</h2>
         <p className="text-muted mb-6">Menus move. We checked these in December 2026.</p>
         <div className="grid md:grid-cols-3 gap-6">
-          {setup.map((s) => (
+          {AI_SETUP.map((s) => (
             <div key={s.name} className="bg-white rounded-xl border border-border p-6">
               <h3 className="text-lg text-black">{s.name}</h3>
               <ol className="mt-3 space-y-2 list-decimal pl-5 leading-relaxed">

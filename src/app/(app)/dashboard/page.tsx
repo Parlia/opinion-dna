@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
+import { Notice } from "@/components/Notice";
 
 interface DashboardState {
   loading: boolean;
@@ -175,11 +176,12 @@ function DashboardContent() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-12">
+      <Notice />
       <h1 className="text-2xl font-semibold text-[var(--foreground)]">
         Hello, {state.userName}
       </h1>
       <p className="mt-1 text-[var(--muted)]">
-        Here&apos;s your Opinion DNA journey
+        {quizComplete ? "Here's where you are." : "Start with the quiz. It takes 10 to 15 minutes, and it's free."}
       </p>
 
       <div className="mt-8 space-y-4">
@@ -251,7 +253,7 @@ function DashboardContent() {
               ? "Invite another friend, partner, or co-founder to compare — or view the reports you already have."
               : state.hasReport
               ? "Invite a friend, partner, or co-founder. When they complete their own assessment, you unlock a comparison report together."
-              : "Finish your own report first, then invite others to compare."
+              : "You can invite someone any time from Compare. Your report unlocks once you both have your results."
           }
           completed={state.hasComparison}
           active={state.hasReport && !state.hasComparison}
@@ -259,6 +261,23 @@ function DashboardContent() {
           actionHref="/compare"
         />
       </div>
+
+      {quizComplete && (
+        <div className="mt-6 p-6 rounded-2xl border border-[var(--border)] bg-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h2 className="font-medium text-[var(--foreground)]">Share your results with your AI</h2>
+            <p className="mt-1 text-sm text-[var(--muted)]">
+              Copy a short profile into ChatGPT, Claude or Gemini, so its answers suit how you think.
+            </p>
+          </div>
+          <Link
+            href="/my-ai"
+            className="self-start sm:self-auto shrink-0 px-4 py-2.5 border border-[var(--primary)] text-[var(--primary)] rounded-xl text-sm font-medium hover:bg-[var(--primary-light)] transition-colors"
+          >
+            Get My AI Profile
+          </Link>
+        </div>
+      )}
     </div>
   );
 }

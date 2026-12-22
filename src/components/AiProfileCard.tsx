@@ -7,8 +7,17 @@ import { CopyBlock } from "@/components/CopyBlock";
 import { buildFullProfile, buildShortProfile, type ScoreMap } from "@/lib/ai-profile/profile";
 
 /** "Share this with your AI" on /scores. Everything happens in the browser. */
-export function AiProfileCard({ scores, unlocked }: { scores: ScoreMap; unlocked: boolean }) {
-  const [open, setOpen] = useState(false);
+export function AiProfileCard({
+  scores,
+  unlocked,
+  startOpen = false,
+}: {
+  scores: ScoreMap;
+  unlocked: boolean;
+  /** True on /my-ai, where the links to setup and prompts would point at themselves. */
+  startOpen?: boolean;
+}) {
+  const [open, setOpen] = useState(startOpen);
   const [version, setVersion] = useState<"short" | "full">("short");
   const [sensitive, setSensitive] = useState(false);
   const text =
@@ -76,13 +85,11 @@ export function AiProfileCard({ scores, unlocked }: { scores: ScoreMap; unlocked
             {unlocked
               ? "Sensitive scores, such as the Dark Triad, stay out unless you add them. "
               : "This version uses your 8 free scores. Unlocking adds the values and thinking-style scores that shape most of the advice. "}
-            <Link href="/your-ai#setup" className="text-[var(--primary)] underline underline-offset-4">
-              Where to paste it
-            </Link>{" "}
-            ·{" "}
-            <Link href="/your-ai/recipes" className="text-[var(--primary)] underline underline-offset-4">
-              10 things to ask
-            </Link>
+            {!startOpen && (
+              <Link href="/my-ai#setup" className="text-[var(--primary)] underline underline-offset-4">
+                Where to paste it, and 10 things to ask
+              </Link>
+            )}
           </p>
           <p className="mt-2 text-xs text-[var(--muted)]">
             We don&apos;t send this anywhere. Once you paste it, that company&apos;s privacy policy

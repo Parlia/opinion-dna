@@ -33,6 +33,7 @@ export default function QuizPage() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Map<number, number>>(new Map());
   const [saving, setSaving] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [transitioning, setTransitioning] = useState(false);
@@ -84,14 +85,17 @@ export default function QuizPage() {
     setSaving(true);
     const supabase = createClient();
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return;
-
-    await supabase
-      .from("quiz_responses")
-      .upsert(
-        { user_id: user.id, question_index: questionIndex, answer },
-        { onConflict: "user_id,question_index" }
-      );
+    const { error } = user
+      ? await supabase
+          .from("quiz_responses")
+          .upsert(
+            { user_id: user.id, question_index: questionIndex, answer },
+            { onConflict: "user_id,question_index" }
+          )
+      : { error: true };
+    // Every answer is sent again at the end, so a missed save only matters if
+    // they leave now. Tell them.
+    setSaveFailed(!!error);
     setSaving(false);
   }, []);
 
@@ -255,6 +259,12 @@ export default function QuizPage() {
             </div>
           ) : (
             <>
+              {currentIndex === 0 && answers.size === 0 && (
+                <p className="mb-8 text-center text-[var(--muted)]">
+                  There are no right answers. Go with your first reaction. Your answers save as you
+                  go, so you can stop and come back.
+                </p>
+              )}
               <h2
                 className={`text-xl sm:text-2xl font-medium text-center text-[var(--foreground)] leading-relaxed transition-opacity duration-200 ${
                   transitioning ? "opacity-0" : "opacity-100"
@@ -294,7 +304,11 @@ export default function QuizPage() {
                   Previous
                 </button>
                 <div className="flex items-center gap-2 text-sm text-[var(--muted)]">
-                  {saving ? (
+                  {saveFailed ? (
+                    <span role="alert" className="text-red-700">
+                      Your last answer didn&apos;t save. Check your connection and keep this page open.
+                    </span>
+                  ) : saving ? (
                     <span>Saving...</span>
                   ) : (
                     <span className="hidden md:inline">Tip: press 1 to 5 to answer</span>

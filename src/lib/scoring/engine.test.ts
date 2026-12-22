@@ -14,12 +14,12 @@ describe("calculateScores", () => {
     expect(QUESTIONS.length).toBe(179);
   });
 
-  it("should produce correct scores when all answers are 1 (Go test parity)", () => {
-    // This is the exact test case from opinion_dna_test.go
-    // All 179 questions answered with rating = 1
+  it("should produce correct scores when every answer is Strongly Agree (Go test parity)", () => {
+    // The test case from opinion_dna_test.go: every question answered
+    // "Strongly Agree". Go numbered that 1; this app numbers it 5.
     const answers = new Map<number, number>();
     for (let i = 0; i < 179; i++) {
-      answers.set(i, 1);
+      answers.set(i, 5);
     }
 
     const scores = calculateScores(answers, QUESTIONS);

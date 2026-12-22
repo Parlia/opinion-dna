@@ -23,6 +23,21 @@ export async function GET(request: NextRequest) {
     );
   }
 
+  // Already unlocked: an old tab, the back button or an old email link must
+  // not take a second payment for the same thing.
+  if (product.type === "personal") {
+    const { data: owned } = await supabase
+      .from("purchases")
+      .select("id")
+      .eq("user_id", user.id)
+      .eq("type", "personal")
+      .eq("status", "completed")
+      .limit(1);
+    if (owned && owned.length > 0) {
+      return NextResponse.redirect(new URL("/scores", request.url));
+    }
+  }
+
   // Get or create Stripe customer
   const { data: profile } = await supabase
     .from("profiles")
@@ -59,7 +74,7 @@ export async function GET(request: NextRequest) {
       : `${request.nextUrl.origin}/dashboard?purchase=success&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: inviteId
       ? `${request.nextUrl.origin}/compare?purchase=cancelled`
-      : `${request.nextUrl.origin}/dashboard?purchase=cancelled`,
+      : `${request.nextUrl.origin}/${product.type === "personal" ? "scores" : "dashboard"}?purchase=cancelled`,
     metadata: {
       user_id: user.id,
       product_type: product.type,
