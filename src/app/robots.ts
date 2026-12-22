@@ -1,20 +1,29 @@
 import type { MetadataRoute } from "next";
 
+const PRIVATE = ["/api/", "/dashboard", "/quiz", "/scores", "/report", "/compare", "/settings"];
+
+/**
+ * A crawler that has its own group ignores the "*" group, so the AI crawlers
+ * need the private paths listed too. OAI-SearchBot is the one that puts pages
+ * into ChatGPT search; GPTBot only collects training data.
+ */
+const AI_CRAWLERS = [
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "GPTBot",
+  "Claude-SearchBot",
+  "Claude-User",
+  "ClaudeBot",
+  "PerplexityBot",
+  "Perplexity-User",
+  "Google-Extended",
+];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-        disallow: ["/api/", "/dashboard", "/quiz", "/scores", "/report", "/compare", "/settings"],
-      },
-      // Explicitly allow AI search crawlers for citation in AI-generated answers
-      { userAgent: "GPTBot", allow: "/" },
-      { userAgent: "ChatGPT-User", allow: "/" },
-      { userAgent: "Google-Extended", allow: "/" },
-      { userAgent: "PerplexityBot", allow: "/" },
-      { userAgent: "ClaudeBot", allow: "/" },
-      { userAgent: "anthropic-ai", allow: "/" },
+      { userAgent: "*", allow: "/", disallow: PRIVATE },
+      { userAgent: AI_CRAWLERS, allow: "/", disallow: PRIVATE },
     ],
     sitemap: "https://www.opiniondna.com/sitemap.xml",
   };

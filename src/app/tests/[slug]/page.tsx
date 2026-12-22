@@ -47,9 +47,11 @@ export default async function KeywordPage({
   const page = keywordPages.find((p) => p.slug === slug);
   if (!page) notFound();
 
-  const relatedPages = keywordPages
-    .filter((p) => p.slug !== slug && p.tier === page.tier)
-    .slice(0, 4);
+  // The next 4 in the same tier, wrapping round, so every page gets linked to.
+  // Taking the first 4 each time left the later ones with only the hub link.
+  const tier = keywordPages.filter((p) => p.tier === page.tier);
+  const at = tier.findIndex((p) => p.slug === slug);
+  const relatedPages = [...tier.slice(at + 1), ...tier.slice(0, at)].slice(0, 4);
 
   return (
     <SEOPageLayout

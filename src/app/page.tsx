@@ -22,7 +22,7 @@ const organizationJsonLd = {
   description:
     "Opinion DNA maps your personality, values, and meta-thinking across 48 dimensions.",
   sameAs: [
-    "https://www.instagram.com/opiniondna",
+    "https://www.instagram.com/opinion.dna",
     "https://www.tiktok.com/@opiniondna",
     "https://x.com/opiniondna",
   ],
@@ -61,12 +61,6 @@ const productJsonLd = {
       "@type": "Review",
       reviewBody: "This is better than 10 years of therapy. Totally crazy!",
       author: { "@type": "Person", name: "Sarah H." },
-    },
-    {
-      "@type": "Review",
-      reviewBody:
-        "I loved how much my Opinion DNA got me. Much more complete than just my personality.",
-      author: { "@type": "Person", name: "Alessandra M." },
     },
   ],
 };

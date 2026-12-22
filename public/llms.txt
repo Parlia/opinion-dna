@@ -1,6 +1,8 @@
 # Opinion DNA
 
-> Opinion DNA is a psychographic assessment that maps how a person thinks across 48 dimensions in three layers — Personality (12 dimensions), Values (24 dimensions), and Meta-Thinking (12 dimensions) — plus a Cognitive Signature describing how they form and hold beliefs. A 179-question assessment ($47, 10–15 minutes) produces dimension scores benchmarked against the population and an AI-generated personal report. Couples, friends, and co-founders can compare profiles with shared compatibility reports.
+> Opinion DNA is a psychographic assessment that maps how a person thinks across 48 dimensions in three layers — Personality (12 dimensions), Values (24 dimensions), and Meta-Thinking (12 dimensions) — plus a Cognitive Signature describing how they form and hold beliefs. The 179-question quiz is free and takes 10 to 15 minutes. Anyone who finishes sees their Big Five scores and the 3 dimensions where they differ most from average, free. A one-time $47 unlocks all 48 scores, compared with the average, and an AI-written personal report. Couples ($49), co-founders ($399) and friends (free) can compare results once each person has unlocked their own.
+
+People can also copy their results as a short text profile to paste into ChatGPT, Claude or Gemini, so the assistant's answers suit how they think. The profile tells the assistant to put facts first and to disagree when the person is wrong. The person copies it themselves; Opinion DNA doesn't connect to any AI.
 
 Opinion DNA was developed over three years in consultation with academic psychologists and behavioral scientists from Royal Holloway, Oxford, Cambridge, the University of Pennsylvania, City University, and NYU, drawing on interviews with 60+ experts in personality, behavioral economics, evolutionary psychology, and cognition. It is built by the team behind Parlia and the book "Why We Think What We Think" by Turi Munthe (Penguin).
 
@@ -8,11 +10,13 @@ Unlike MBTI, Big Five, or Enneagram tests, Opinion DNA measures values and meta-
 
 ## Product
 
-- [Personal Assessment](https://www.opiniondna.com/personal-assessment): The core 48-dimension assessment and report ($47)
+- [Personal Assessment](https://www.opiniondna.com/personal-assessment): The free quiz, and the 48 scores and report it unlocks ($47)
+- [For Your AI](https://www.opiniondna.com/your-ai): Paste your results into ChatGPT, Claude or Gemini so it understands you
+- [AI Recipes](https://www.opiniondna.com/your-ai/recipes): 10 prompts that use a personality profile
 - [Couples Report](https://www.opiniondna.com/couples): Compatibility report for partners
 - [Co-Founders Report](https://www.opiniondna.com/co-founders): Values and risk-alignment report for business partners
 - [Teams](https://www.opiniondna.com/teams): Cognitive diversity mapping for teams
-- [Friends](https://www.opiniondna.com/friends): Free friendship comparison
+- [Friends](https://www.opiniondna.com/friends): Friendship comparison, free once both people have their results
 
 ## Learn
 

@@ -17,7 +17,7 @@ const STATIC_ROUTES = [
   "/couples",
   "/co-founders",
   "/teams",
-  "/friends",
+  "/your-ai", "/your-ai/recipes", "/friends",
   "/book",
   "/referrals",
   "/methodology",

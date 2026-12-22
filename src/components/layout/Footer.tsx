@@ -11,8 +11,8 @@ export default function Footer() {
               Opinion DNA<span className="text-primary-mid">&reg;</span>
             </h4>
             <p className="text-sm leading-relaxed">
-              The most complete map of your mind. 48 dimensions across
-              personality, values, and meta-thinking.
+              See how you think. Then compare notes. 48 scores across
+              personality, values, and thinking style.
             </p>
           </div>
 
@@ -50,6 +50,11 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold text-white mb-4">Explore</h4>
             <ul className="space-y-2 text-sm">
+              <li>
+                <Link href="/your-ai" className="hover:text-white transition-colors">
+                  For Your AI
+                </Link>
+              </li>
               <li>
                 <Link href="/vs" className="hover:text-white transition-colors">
                   Compare Tests

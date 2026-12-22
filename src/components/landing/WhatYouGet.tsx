@@ -89,7 +89,7 @@ const tips = [
   },
   {
     title: "Seek Opposing Views",
-    text: "Your Intellectual Humility is a superpower \u2014 lean into it by actively seeking out perspectives that challenge your own.",
+    text: "You change your mind when the evidence does. Use that: ask someone who disagrees with you what you\u2019re missing.",
   },
 ];
 
@@ -235,8 +235,8 @@ export default function WhatYouGet() {
               What you get
             </h2>
             <p className="mt-4 text-lg text-muted max-w-2xl mx-auto">
-              Your scores, your superpowers, your blind spots &mdash; and what
-              to do about them.
+              Your scores, your strengths, your blind spots, and what to do
+              about them.
             </p>
           </div>
         </AnimateIn>

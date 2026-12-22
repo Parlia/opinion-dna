@@ -7,7 +7,7 @@ import Image from "next/image";
 const navLinks = [
   { label: "What it is", href: "/#what-it-is" },
   { label: "How it works", href: "/#how-it-works" },
-  { label: "Testimonials", href: "/#testimonials" },
+  { label: "For your AI", href: "/your-ai" },
   { label: "Pricing", href: "/#pricing" },
   { label: "FAQ", href: "/#faq" },
 ];

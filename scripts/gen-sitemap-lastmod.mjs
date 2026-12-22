@@ -171,6 +171,8 @@ const STATIC = {
   "/co-founders": ["src/app/co-founders"],
   "/teams": ["src/app/teams"],
   "/friends": ["src/app/friends"],
+  "/your-ai": ["src/app/your-ai/page.tsx", "src/lib/ai-profile"],
+  "/your-ai/recipes": ["src/app/your-ai/recipes/page.tsx", "src/lib/ai-profile/recipes.ts"],
   "/book": ["src/app/book"],
   "/referrals": ["src/app/referrals"],
   "/privacy": ["src/app/privacy"],

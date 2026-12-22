@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   // Absolute: the root template would append a second "| Opinion DNA®".
   title: { absolute: "Friends Personality Comparison Report | Opinion DNA®" },
   description:
-    "Discover what makes your friendship tick. Compare 48 dimensions of personality, values, and meta-thinking with a friend. Free and shareable.",
+    "Discover what makes your friendship tick. Compare 48 dimensions of personality, values, and meta-thinking with a friend. The report is free once you each have your results ($47).",
   alternates: { canonical: "https://www.opiniondna.com/friends" },
   openGraph: {
     title: "Friends Personality Comparison Report | Opinion DNA®",

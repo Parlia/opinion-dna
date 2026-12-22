@@ -35,18 +35,6 @@ const testimonials = [
     name: "Maria C.",
     location: "Las Vegas, NV",
   },
-  {
-    quote:
-      "Opinion DNA has been a great tool for my personal growth. I've gained a deeper understanding of my mind.",
-    name: "Elliott W.",
-    location: "Oakland, CA",
-  },
-  {
-    quote:
-      "I loved how much my Opinion DNA got me. Much more complete than just my personality.",
-    name: "Alessandra M.",
-    location: "London, UK",
-  },
 ];
 
 export default function Testimonials() {

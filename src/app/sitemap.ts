@@ -39,6 +39,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Product & marketing landing pages
     ...[
       "/personal-assessment",
+      "/your-ai",
+      "/your-ai/recipes",
       "/couples",
       "/co-founders",
       "/teams",

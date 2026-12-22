@@ -69,7 +69,7 @@ export default function ReferralsPage() {
       </h1>
       <p className="mt-4 text-lg text-muted max-w-2xl leading-relaxed">
         A referral program for therapists, coaches, and counsellors who want to
-        give their clients the most complete psychographic assessment available
+        give their clients a psychographic assessment they can both talk about
         — and earn from every referral.
       </p>
 

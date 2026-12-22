@@ -203,7 +203,7 @@ export default async function OgImage() {
             zIndex: 1,
           }}
         >
-          The most complete map of your mind
+          See how you think. Then compare notes.
         </div>
 
         {/* Dimension pills */}
@@ -268,7 +268,7 @@ export default async function OgImage() {
         >
           <span>48 dimensions</span>
           <span>·</span>
-          <span>60+ world experts</span>
+          <span>Free to take</span>
           <span>·</span>
           <span>10–15 minutes</span>
           <span>·</span>

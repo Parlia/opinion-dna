@@ -24,14 +24,13 @@ export default function CTA() {
       <div className="relative max-w-3xl mx-auto text-center">
         <AnimateIn>
           <h2 className="text-3xl md:text-4xl text-black">
-            Ready to discover your mind?
+            You know what you think. See how.
           </h2>
         </AnimateIn>
         <AnimateIn delay={100}>
           <p className="mt-4 text-lg text-muted max-w-xl mx-auto">
-            48 dimensions of personality, values, and meta-thinking. Built with
-            60+ world experts. Your complete psychographic profile in 10-15
-            minutes.
+            179 questions, 10 to 15 minutes. Then send it to someone you
+            disagree with about dinner.
           </p>
         </AnimateIn>
         <AnimateIn delay={200}>
@@ -39,7 +38,7 @@ export default function CTA() {
             href="/signup"
             className="inline-flex items-center justify-center mt-8 px-10 py-4 bg-primary text-white font-bold rounded-lg text-lg hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/20 transition-all"
           >
-            Start My Free Assessment
+            Start the Free Quiz
           </a>
           <p className="mt-4 text-sm text-muted">
             Free to take. $47 one-time unlocks your full results.

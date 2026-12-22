@@ -9,6 +9,8 @@ import {
   type ElementDefinition,
 } from "@/lib/scoring/elements";
 import { getScoreLevel } from "@/lib/scoring/engine";
+import { AiProfileCard } from "@/components/AiProfileCard";
+import { toScoreMap } from "@/lib/ai-profile/profile";
 
 interface Teaser {
   unlocked: Record<number, number>;
@@ -171,6 +173,11 @@ export default function ScoresPage() {
           </Link>
         </div>
       )}
+
+      <AiProfileCard
+        scores={toScoreMap(state.status === "full" ? state.scores : teaser!.unlocked)}
+        unlocked={state.status === "full"}
+      />
 
       <div className="space-y-10">
         {DIMENSIONS.map((dimension) => {
@@ -416,6 +423,7 @@ function UnlockCard({ lockedCount }: { lockedCount: number }) {
           <li>All 48 scores ({lockedCount} are still locked)</li>
           <li>Your personal report: life, relationships, career, and your Cognitive Signature</li>
           <li>Compare your results with a partner, friend, or co-founder</li>
+          <li>A full profile to share with your AI</li>
         </ul>
       </div>
       <div className="mt-5 sm:mt-0 shrink-0 sm:text-center">

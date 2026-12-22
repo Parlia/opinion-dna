@@ -132,8 +132,9 @@ export default function PrivacyPolicyPage() {
               <strong>Stripe</strong> — payment processing.
             </li>
             <li>
-              <strong>Anthropic</strong> — AI-powered report generation (only
-              anonymized dimension scores are sent, never your email or name).
+              <strong>Anthropic</strong> — AI-powered report generation. We send your
+              dimension scores and the name you asked us to use, so the report
+              can address you. We never send your email.
             </li>
             <li>
               <strong>Resend</strong> — transactional email delivery.

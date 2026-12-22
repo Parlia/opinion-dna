@@ -12,12 +12,12 @@ export const metadata: Metadata = {
   // Absolute: the root template would append a second "| Opinion DNA®".
   title: { absolute: "Personal Assessment: 48-Dimension Profile | Opinion DNA®" },
   description:
-    "The most complete map of your mind. 48 dimensions across Personality, Values, and Meta-Thinking in a single assessment. 179 questions, 10-15 minutes, $47.",
+    "Take a 179-question quiz free and see your Big Five and what stands out. $47 unlocks 48 scores on personality, values and thinking style, plus a report.",
   alternates: { canonical: "https://www.opiniondna.com/personal-assessment" },
   openGraph: {
     title: "Personal Assessment: 48-Dimension Profile | Opinion DNA®",
     description:
-      "The most complete map of your mind. 48 dimensions in 10-15 minutes. $47.",
+      "179 questions, free to take. $47 unlocks all 48 scores and your report.",
     url: "https://www.opiniondna.com/personal-assessment",
     images: ROOT_OG_IMAGES,
   },
@@ -38,7 +38,7 @@ const faq = [
   {
     question: "What makes this different from other personality tests?",
     answer:
-      "Opinion DNA is the only assessment that combines personality, values, and meta-thinking into one profile. Myers-Briggs and the Big Five cover personality alone. Schwartz and Moral Foundations cover values alone. Opinion DNA draws from all of these and adds the cognitive dimensions that predict how you actually think and decide.",
+      "Opinion DNA puts personality, values, and meta-thinking into one profile. Myers-Briggs and the Big Five cover personality alone. Schwartz and Moral Foundations cover values alone. Opinion DNA draws from all of these and adds the cognitive dimensions that predict how you actually think and decide.",
   },
   {
     question: "Is my data private?",
@@ -63,7 +63,7 @@ export default function PersonalAssessmentPage() {
       afterContent={
         <SEOFinalCTA
           heading="Ready to map your mind?"
-          subheading="48 dimensions of personality, values, and meta-thinking. Built with 60+ world experts. Your complete psychographic profile in 10 to 15 minutes."
+          subheading="48 dimensions of personality, values, and meta-thinking. 179 questions, 10 to 15 minutes, free to take."
         />
       }
     >
@@ -75,7 +75,7 @@ export default function PersonalAssessmentPage() {
       />
 
       <h1 className="text-3xl md:text-4xl lg:text-5xl text-black leading-tight">
-        The most complete map of your mind
+        Personality, values and how you think, in one test
       </h1>
       <p className="mt-4 text-lg text-muted max-w-2xl leading-relaxed">
         The Opinion DNA Personal Assessment maps you across 48 dimensions of

@@ -13,7 +13,7 @@ const steps = [
     number: "2",
     title: "Get your Opinion DNA",
     description:
-      "Get a free preview of what stands out most about you, then unlock your scores across all 48 elements for $47.",
+      "See your Big Five and the 3 places you differ most from other people, free. Unlock all 48 scores for $47.",
     icon: "/icons/dna.svg",
   },
   {

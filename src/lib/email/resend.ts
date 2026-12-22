@@ -62,7 +62,7 @@ function wrapper(inner: string): string {
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 480px; margin: 0 auto; padding: 40px 20px;">
         ${inner}
         <p style="font-size: 12px; color: #999; margin-top: 40px; line-height: 1.4;">
-          Opinion DNA — the most complete map of your mind.<br/>
+          Opinion DNA. See how you think. Then compare notes.<br/>
           <a href="${APP_URL}" style="color: #999;">opiniondna.com</a>
         </p>
       </div>

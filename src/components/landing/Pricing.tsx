@@ -11,6 +11,7 @@ const product = {
     "Relationships insight",
     "Career insight",
     "Cognitive Signature analysis",
+    "A profile to share with your AI",
     "Viewable online",
   ],
   cta: "Start Free, Unlock Later",
