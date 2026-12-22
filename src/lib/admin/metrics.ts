@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { deriveChannel } from "@/lib/attribution";
+import { HEARD_FROM_SKIPPED, readHeardFrom } from "@/lib/heard-from";
 
 /**
  * Admin scorecard metrics — the single source of truth for opiniondna.com/admin.
@@ -131,6 +132,25 @@ export interface AdminMetrics {
     }[];
   };
   /**
+   * What people say when asked "How did you find us?" (real users only).
+   * Separate from `channels`, which is what the browser reported. `not_asked`
+   * covers accounts from before the question and people who never opened the quiz.
+   */
+  self_reported: {
+    rows: {
+      answer: string;
+      signups_mtd: number;
+      sales_mtd: number;
+      revenue_mtd_usd: number;
+      signups_all_time: number;
+      sales_all_time: number;
+      revenue_all_time_usd: number;
+    }[];
+    skipped_mtd: number;
+    skipped_all_time: number;
+    not_asked_all_time: number;
+  };
+  /**
    * First landing path (first public page of the attributed visit), grouped
    * across REAL users. Forward-looking: users who signed up before capture
    * (or whose capture missed) are counted in `not_captured`, never guessed.
@@ -199,6 +219,8 @@ interface RawUser {
   id: string;
   email: string;
   createdAt: string;
+  /** Answer to "How did you find us?", "skipped", or null if never asked. */
+  heardFrom?: string | null;
 }
 interface RawProfile {
   id: string;
@@ -399,6 +421,7 @@ export async function fetchAdminRaw(admin: SupabaseClient): Promise<AdminRaw> {
     id: u.id,
     email: u.email ?? "(no email)",
     createdAt: u.created_at,
+    heardFrom: readHeardFrom(u.app_metadata),
   }));
 
   const emailById = new Map(users.map((u) => [u.id, u.email]));
@@ -768,6 +791,57 @@ export function buildMetrics(raw: AdminRaw, now: Date): AdminMetrics {
           a.path.localeCompare(b.path)
       ),
   };
+
+  // Self-reported source, one row per answer.
+  const answers = new Map<string, AdminMetrics["self_reported"]["rows"][number]>();
+  let skippedMtd = 0;
+  let skippedAll = 0;
+  let notAsked = 0;
+  for (const u of realUsers) {
+    const isMtd = ms(u.createdAt) >= monthStart;
+    if (!u.heardFrom) {
+      notAsked += 1;
+      continue;
+    }
+    if (u.heardFrom === HEARD_FROM_SKIPPED) {
+      skippedAll += 1;
+      if (isMtd) skippedMtd += 1;
+      continue;
+    }
+    let row = answers.get(u.heardFrom);
+    if (!row) {
+      row = {
+        answer: u.heardFrom,
+        signups_mtd: 0,
+        sales_mtd: 0,
+        revenue_mtd_usd: 0,
+        signups_all_time: 0,
+        sales_all_time: 0,
+        revenue_all_time_usd: 0,
+      };
+      answers.set(u.heardFrom, row);
+    }
+    const bought = salesByUser.get(u.id) ?? [];
+    const boughtMtd = inWin(bought, monthStart);
+    row.signups_all_time += 1;
+    if (isMtd) row.signups_mtd += 1;
+    row.sales_all_time += bought.length;
+    row.sales_mtd += boughtMtd.length;
+    row.revenue_all_time_usd += sumUsd(bought);
+    row.revenue_mtd_usd += sumUsd(boughtMtd);
+  }
+  const self_reported = {
+    rows: [...answers.values()].sort(
+      (a, b) =>
+        b.revenue_all_time_usd - a.revenue_all_time_usd ||
+        b.signups_all_time - a.signups_all_time ||
+        a.answer.localeCompare(b.answer)
+    ),
+    skipped_mtd: skippedMtd,
+    skipped_all_time: skippedAll,
+    not_asked_all_time: notAsked,
+  };
+
   const recent_sales = [...realSales]
     .sort((a, b) => ms(b.createdAt) - ms(a.createdAt))
     .slice(0, 12)
@@ -845,6 +919,7 @@ export function buildMetrics(raw: AdminRaw, now: Date): AdminMetrics {
     funnel_mtd: funnel.mtd,
     funnel,
     channels,
+    self_reported,
     landing_pages,
     recent_sales,
     referral_loop,

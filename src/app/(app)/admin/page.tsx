@@ -9,6 +9,7 @@ import {
   buildUserRows,
   buildRecentRealSales,
 } from "@/lib/admin/metrics";
+import { HEARD_FROM_CHOICES } from "@/lib/heard-from";
 import { UsersTable } from "./UsersTable";
 import { FunnelStrip } from "./FunnelStrip";
 
@@ -199,6 +200,47 @@ export default async function AdminDashboardPage() {
         {!m.channels.tracked && (
           <p className="mt-2 text-xs text-[var(--muted)]">{m.channels.note}</p>
         )}
+      </section>
+
+      {/* Self-reported source */}
+      <section className="mb-8">
+        <h2 className="text-sm font-medium text-[var(--muted)] uppercase tracking-wide mb-3">
+          How they say they found us
+        </h2>
+        {m.self_reported.rows.length > 0 && (
+          <div className="bg-white rounded-2xl border border-[var(--border)] overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="bg-[var(--beige-light)]">
+                <tr className="text-xs uppercase tracking-wide text-[var(--muted)]">
+                  <th className="px-4 py-2 text-left font-medium">Answer</th>
+                  <th className="px-4 py-2 text-right font-medium">Signups (MTD)</th>
+                  <th className="px-4 py-2 text-right font-medium">Signups (all)</th>
+                  <th className="px-4 py-2 text-right font-medium">Sales (all)</th>
+                  <th className="px-4 py-2 text-right font-medium">Revenue (all)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border)]">
+                {m.self_reported.rows.map((r) => (
+                  <tr key={r.answer}>
+                    <td className="px-4 py-2 text-[var(--foreground)]">
+                      {HEARD_FROM_CHOICES.find((c) => c.value === r.answer)?.label ?? r.answer}
+                    </td>
+                    <td className="px-4 py-2 text-right tabular-nums">{r.signups_mtd}</td>
+                    <td className="px-4 py-2 text-right tabular-nums">{r.signups_all_time}</td>
+                    <td className="px-4 py-2 text-right tabular-nums">{r.sales_all_time}</td>
+                    <td className="px-4 py-2 text-right tabular-nums">
+                      {usdFmt(r.revenue_all_time_usd)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <p className="mt-2 text-xs text-[var(--muted)]">
+          Asked once before the quiz, since Dec 22, 2026. {m.self_reported.skipped_all_time} skipped,{" "}
+          {m.self_reported.not_asked_all_time} not asked.
+        </p>
       </section>
 
       {/* Landing pages (first touch, all time) */}

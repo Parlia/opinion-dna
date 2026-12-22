@@ -265,3 +265,33 @@ describe("buildUserRows + buildRecentRealSales", () => {
     expect(recent[0].landingPath).toBeNull();
   });
 });
+
+describe("buildMetrics self-reported source", () => {
+  const raw = makeRaw();
+  const set = (id: string, v: string) => {
+    raw.users.find((u) => u.id === id)!.heardFrom = v;
+  };
+  set("real1", "friend");
+  set("real2", "skipped");
+  set("internal1", "tiktok");
+  const s = buildMetrics(raw, NOW).self_reported;
+
+  it("groups signups and sales by answer and leaves out internal accounts", () => {
+    expect(s.rows).toEqual([
+      {
+        answer: "friend",
+        signups_mtd: 1,
+        sales_mtd: 1,
+        revenue_mtd_usd: 47,
+        signups_all_time: 1,
+        sales_all_time: 1,
+        revenue_all_time_usd: 47,
+      },
+    ]);
+  });
+
+  it("counts skips and people who were never asked", () => {
+    expect(s.skipped_all_time).toBe(1);
+    expect(s.not_asked_all_time).toBe(2);
+  });
+});

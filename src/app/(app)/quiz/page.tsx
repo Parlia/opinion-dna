@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { QUESTIONS } from "@/lib/scoring/questions";
+import { HeardFromQuestion } from "@/components/HeardFromQuestion";
 
 const ANSWER_LABELS = [
   "Strongly Agree",
@@ -38,6 +39,7 @@ export default function QuizPage() {
   const [encouragement, setEncouragement] = useState<string | null>(null);
   const [clickedValue, setClickedValue] = useState<number | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [askHeardFrom, setAskHeardFrom] = useState(false);
   const router = useRouter();
 
   // Load saved progress
@@ -63,6 +65,15 @@ export default function QuizPage() {
         // Resume from first unanswered question
         const firstUnanswered = QUESTIONS.findIndex((_, i) => !savedAnswers.has(i));
         setCurrentIndex(firstUnanswered === -1 ? QUESTIONS.length - 1 : firstUnanswered);
+      } else {
+        // First visit: "How did you find us?" Any failure or a slow reply
+        // goes straight to the quiz.
+        try {
+          const res = await fetch("/api/heard-from", { signal: AbortSignal.timeout(3000) });
+          if (res.ok) setAskHeardFrom((await res.json()).ask === true);
+        } catch {
+          /* never block the quiz */
+        }
       }
       setLoading(false);
     }
@@ -124,7 +135,7 @@ export default function QuizPage() {
   // Re-registered every render so the handler always sees current state.
   useEffect(() => {
     const busy =
-      loading || transitioning || clickedValue !== null || answers.size >= QUESTIONS.length;
+      loading || askHeardFrom || transitioning || clickedValue !== null || answers.size >= QUESTIONS.length;
     function onKey(e: KeyboardEvent) {
       if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
       const n = Number(e.key);
@@ -174,6 +185,8 @@ export default function QuizPage() {
       </div>
     );
   }
+
+  if (askHeardFrom) return <HeardFromQuestion onDone={() => setAskHeardFrom(false)} />;
 
   const question = QUESTIONS[currentIndex];
   const currentAnswer = answers.get(currentIndex);
